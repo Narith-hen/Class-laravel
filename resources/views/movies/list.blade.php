@@ -9,30 +9,32 @@
         integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
 </head>
 <body>
-    <h1>Movie list</h1>
-    <ul class="d-flex gap-2 list-unstyled" >
-        <li><a href="{{route('categories.index')}}" class="btn btn-primary">Categories</a></li>
-        <li><a href="{{route('customers.index')}}" class="btn btn-primary">Customers</a></li>
-        <li><a href="{{route('movies.index')}}" class="btn btn-primary">Movies</a></li>
-    </ul>
-    {{-- {{dd($movies)}} --}}
-    <table class="table table-bordered">
-        <thead>
-            <tr>
-                <th>#</th>
-                <th>Title</th>
-                <th>Des</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach ($movies as $index => $movie)
+    <div class="container">
+        <h1>Movie list</h1>
+        <ul class="d-flex gap-2 list-unstyled" >
+            <li><a href="{{route('categories.index')}}" class="btn btn-primary">Categories</a></li>
+            <li><a href="{{route('customers.index')}}" class="btn btn-primary">Customers</a></li>
+            <li><a href="{{route('movies.index')}}" class="btn btn-primary">Movies</a></li>
+        </ul>
+        {{-- {{dd($movies)}} --}}
+        <table class="table table-bordered">
+            <thead>
                 <tr>
-                    <td>{{ $index + 1 }}</td>
-                    <td>{{ $movie->title }}</td>
-                    <td>{{ $movie->des }}</td>
+                    <th>#</th>
+                    <th>Title</th>
+                    <th>Des</th>
                 </tr>
-            @endforeach
-        </tbody>
-    </table>
+            </thead>
+            <tbody>
+                @foreach ($movies as $index => $movie)
+                    <tr>
+                        <td>{{ $index + 1 }}</td>
+                        <td>{{ $movie->title }}</td>
+                        <td>{{ $movie->des }}</td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
+    </div>
 </body>
 </html>

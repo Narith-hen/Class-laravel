@@ -14,4 +14,10 @@ class CustomerController extends Controller
         //dd$categoies
         return view('customers.list', compact('customers'));
     }
+
+    public function create() {
+         return view('customers.create');
+    }
+
+
 }

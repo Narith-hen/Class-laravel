@@ -37,9 +37,13 @@ Route::get('/services', [ServiceController::class, 'index'])->name("services.ind
 Route::get('categories', [CategoryController::class, 'index'])->name('categories.index');
 Route::get('categories/create', [CategoryController::class, 'create'])->name('categories.create');
 Route::POST('categories', [CategoryController::class, 'store'])->name('categories.store');
+Route::get('categories/{id}', [CategoryController::class, 'edit'])->name('categories.edit');
+Route::put('categories/{id}', [CategoryController::class, 'update'])->name('categories.update');
 
 //customers
 Route::get('customers', [CustomerController::class, 'index'])->name('customers.index');
+Route::get('customers/create', [CustomerController::class, 'create'])->name('customers.create');
+Route::post('customers', [CustomerController::class, 'store'])->name('customers.store');
 
 //movies
 Route::get('movies', [MovieController::class, 'index'])->name('movies.index');

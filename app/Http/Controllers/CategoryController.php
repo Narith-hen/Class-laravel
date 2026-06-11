@@ -9,7 +9,8 @@ use Illuminate\Support\Facades\DB;
 
 class CategoryController extends Controller
 {
-    public function index() {
+    public function index()
+    {
         //raw sql
         // $categories = DB::select('SELECT * FROM categories');
         //Query Builder
@@ -19,22 +20,41 @@ class CategoryController extends Controller
         // dd($categoies);
 
         //dd$categoies
-        return view('categories.list', compact('categories'));
-   }
+        return view('categories.list')->with('categories', $categories);
+    }
 
-   public function create() {
+    public function create()
+    {
         return view('categories.create');
-   }
+    }
 
-   public function store() {
+    public function store()
+    {
         Category::create(
             [
-                'name'=> request()->name,
-                'dec'=> request()->dec
+                'name' => request()->name,
+                'dec' => request()->dec
             ]
         );
-        
-         // return view('categories.list'); don't like this
+
+        // return view('categories.list'); don't like this
         return redirect('/categories');
-   }
+    }
+
+    public function edit($id)
+    {
+
+        //    dd($categ);
+        $category = Category::find($id);
+        return view('categories.edit', compact('category'));
+    }
+
+    public function update(Request $request, $id)
+    {
+        $category = Category::findOrFail($id);
+
+        $category->update($request->only(['name', 'dec']));
+
+        return redirect()->route('categories.index');
+    }
 }
