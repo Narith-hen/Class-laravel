@@ -7,6 +7,7 @@
                 <li><a href="{{ route('categories.index') }}" class="btn btn-primary">Categories</a></li>
                 <li><a href="{{ route('customers.index') }}" class="btn btn-primary">Customers</a></li>
                 <li><a href="{{ route('movies.index') }}" class="btn btn-primary">Movies</a></li>
+                <li><a href="{{ route('students.index') }}" class="btn btn-primary">Students</a></li>
             </ul>
             <a href="{{ route('categories.create') }}" class="btn btn-info">Create+</a>
         </div>

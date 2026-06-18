@@ -6,6 +6,7 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\MovieController;
+use App\Http\Controllers\StudentController;
 use App\Models\Customer;
 use Illuminate\Support\Facades\Route;
 
@@ -39,6 +40,15 @@ Route::get('categories/create', [CategoryController::class, 'create'])->name('ca
 Route::POST('categories', [CategoryController::class, 'store'])->name('categories.store');
 Route::get('categories/{id}', [CategoryController::class, 'edit'])->name('categories.edit');
 Route::put('categories/{id}', [CategoryController::class, 'update'])->name('categories.update');
+
+//Students
+Route::get('students', [StudentController::class, 'index'])->name('students.index');
+Route::get('students/create', [StudentController::class, 'create'])->name('students.create');
+Route::POST('students', [StudentController::class, 'store'])->name('students.store');
+Route::get('students/{id}', [StudentController::class, 'edit'])->name('students.edit');
+Route::put('students/{id}', [StudentController::class, 'update'])->name('students.update');
+Route::delete('/students/{id}', [StudentController::class, 'destroy'])->name('Students.destroy');
+
 
 //customers
 Route::get('customers', [CustomerController::class, 'index'])->name('customers.index');
